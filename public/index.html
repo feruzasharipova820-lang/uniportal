@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universitet axborot tizimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-md fixed-top glass-nav">
+    <div class="container">
+      <a class="navbar-brand brand" href="#top">
+        <span class="brand-icon">🎓</span> UniPortal
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+          <li class="nav-item"><a class="nav-link" href="#features">Imkoniyatlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses">Kurslar</a></li>
+          <li class="nav-item"><a class="btn btn-nav" id="navAuth" href="#auth">Kirish</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="top">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6 fade-up">
+          <span class="badge-pill">✨ Zamonaviy ta'lim platformasi</span>
+          <h1 class="hero-title">Bilimga yo'l <span class="gradient-text">bir joyda</span></h1>
+          <p class="hero-text">
+            Kurslarni kashf eting, tizimga kiring va o'qishni qulay, tez va xavfsiz boshqaring.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#auth" class="btn btn-main">Boshlash</a>
+            <a href="#courses" class="btn btn-ghost">Kurslarni ko'rish</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6 fade-up delay" id="authCol">
+          <div class="auth-card" id="auth">
+            <h2 id="authTitle" class="auth-title">Tizimga kirish</h2>
+
+            <form id="loginForm">
+              <div class="form-floating mb-3">
+                <input type="email" id="loginEmail" class="form-control" placeholder="Email" required>
+                <label for="loginEmail">Email</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" id="loginPassword" class="form-control" placeholder="Parol" required>
+                <label for="loginPassword">Parol</label>
+              </div>
+              <button type="submit" class="btn btn-main w-100">Kirish</button>
+              <p class="links mt-3 mb-0">
+                <a href="#" id="showForgot">Parolni unutdingizmi?</a>
+                <a href="#" id="showRegister">Ro'yxatdan o'tish</a>
+              </p>
+            </form>
+
+            <form id="registerForm" class="hidden">
+              <div class="form-floating mb-3">
+                <input type="text" id="regName" class="form-control" placeholder="Ism" required>
+                <label for="regName">To'liq ismingiz</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="email" id="regEmail" class="form-control" placeholder="Email" required>
+                <label for="regEmail">Email</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" id="regPassword" class="form-control" placeholder="Parol" required>
+                <label for="regPassword">Parol</label>
+              </div>
+              <div class="form-floating mb-3">
+                <select id="regRole" class="form-select" required>
+                  <option value="student">Talaba</option>
+                  <option value="teacher">O'qituvchi</option>
+                </select>
+                <label for="regRole">Rolingiz</label>
+              </div>
+              <button type="submit" class="btn btn-main w-100">Ro'yxatdan o'tish</button>
+              <p class="links mt-3 mb-0"><a href="#" class="backToLogin">← Kirishga qaytish</a></p>
+            </form>
+
+            <form id="forgotForm" class="hidden">
+              <div class="form-floating mb-3">
+                <input type="email" id="forgotEmail" class="form-control" placeholder="Email" required>
+                <label for="forgotEmail">Ro'yxatdan o'tgan emailingiz</label>
+              </div>
+              <button type="submit" class="btn btn-main w-100">Kod yuborish</button>
+              <p class="links mt-3 mb-0"><a href="#" class="backToLogin">← Kirishga qaytish</a></p>
+            </form>
+
+            <form id="resetForm" class="hidden">
+              <div class="form-floating mb-3">
+                <input type="text" id="resetCode" class="form-control" placeholder="Kod" required>
+                <label for="resetCode">6 xonali kod</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" id="newPassword" class="form-control" placeholder="Yangi parol" required>
+                <label for="newPassword">Yangi parol</label>
+              </div>
+              <button type="submit" class="btn btn-main w-100">Parolni o'zgartirish</button>
+              <p class="links mt-3 mb-0"><a href="#" class="backToLogin">← Kirishga qaytish</a></p>
+            </form>
+
+            <p id="message"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section dashboard hidden" id="dashboard">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <h2 class="section-title mb-2" id="welcomeText"></h2>
+          <span class="role-badge" id="roleBadge"></span>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-logout">Chiqish</button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5 hidden" id="addCourseBox">
+          <div class="courses-card">
+            <h3 class="h5 fw-bold mb-3">➕ Yangi kurs qo'shish</h3>
+            <form id="courseForm">
+              <div class="form-floating mb-3">
+                <input type="text" id="courseName" class="form-control" placeholder="Kurs nomi" required>
+                <label for="courseName">Kurs nomi</label>
+              </div>
+              <button type="submit" class="btn btn-main w-100">Kurs qo'shish</button>
+            </form>
+            <p id="courseMessage"></p>
+          </div>
+        </div>
+
+        <div class="col-lg">
+          <div class="courses-card">
+            <h3 class="h5 fw-bold mb-3" id="myCoursesTitle">Mening kurslarim</h3>
+            <ul id="myCourses"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Nima uchun <span class="gradient-text">UniPortal</span>?</h2>
+        <p class="section-sub">Talaba va o'qituvchilar uchun zarur hamma narsa bitta platformada</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Kurslar</h3>
+            <p>Barcha kurslar va ularning o'qituvchilarini bir ro'yxatda ko'ring.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Xavfsiz kirish</h3>
+            <p>Parollar shifrlanadi, parolni tiklash esa tasdiqlash kodi orqali amalga oshadi.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Hamma qurilmada</h3>
+            <p>Kompyuter, planshet va telefonda qulay ko'rinadigan moslashuvchan dizayn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="courses">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">📚 Kurslar <span class="gradient-text">ro'yxati</span></h2>
+        <p class="section-sub">Universitetda mavjud barcha kurslar</p>
+      </div>
+      <div class="courses-card">
+        <ul id="courseList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">🎓 UniPortal</p>
+      <small>&copy; 2026 Veb tizimlari fani topshirig'i</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
